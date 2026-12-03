@@ -43,7 +43,7 @@ final class BreathModel: ObservableObject {
 
     func openAbout() {
         showingAbout = true
-        BreathPanelController.shared.present(height: 460)
+        BreathPanelController.shared.present(height: 560)
     }
 
     func closeAbout() {

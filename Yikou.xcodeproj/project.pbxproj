@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		127B57E8C3717360585201F6 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B0553E97F7AFFE7D1E6ADB1E /* Assets.xcassets */; };
 		583839BE319FDB45B64CB58C /* BreathModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4135F55572D63CD68AF5F9D /* BreathModel.swift */; };
 		7F86DB750F6EC38602A1AE7F /* YikouApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8ADB21BC89442BA120643210 /* YikouApp.swift */; };
 		A9C720E3B50F984B349BF93F /* BreathView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F61C2E6854E0AEC2616F4CCD /* BreathView.swift */; };
@@ -16,6 +17,7 @@
 /* Begin PBXFileReference section */
 		43145352DA20749754720F88 /* Yikou.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Yikou.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		8ADB21BC89442BA120643210 /* YikouApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YikouApp.swift; sourceTree = "<group>"; };
+		B0553E97F7AFFE7D1E6ADB1E /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		B4135F55572D63CD68AF5F9D /* BreathModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BreathModel.swift; sourceTree = "<group>"; };
 		D3A2A7063F64EA950C92F202 /* BreathPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BreathPanel.swift; sourceTree = "<group>"; };
 		F61C2E6854E0AEC2616F4CCD /* BreathView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BreathView.swift; sourceTree = "<group>"; };
@@ -41,6 +43,7 @@
 		815988E7621F22B03D4CDFD7 /* Yikou */ = {
 			isa = PBXGroup;
 			children = (
+				B0553E97F7AFFE7D1E6ADB1E /* Assets.xcassets */,
 				B4135F55572D63CD68AF5F9D /* BreathModel.swift */,
 				D3A2A7063F64EA950C92F202 /* BreathPanel.swift */,
 				F61C2E6854E0AEC2616F4CCD /* BreathView.swift */,
@@ -57,6 +60,7 @@
 			buildConfigurationList = 4187E91B24E9CF5D582BDCF8 /* Build configuration list for PBXNativeTarget "Yikou" */;
 			buildPhases = (
 				F6F4E46DA04049430B6CBA0C /* Sources */,
+				0672EC6D263D127C77A089D5 /* Resources */,
 			);
 			buildRules = (
 			);
@@ -101,6 +105,17 @@
 			);
 		};
 /* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		0672EC6D263D127C77A089D5 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				127B57E8C3717360585201F6 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		F6F4E46DA04049430B6CBA0C /* Sources */ = {

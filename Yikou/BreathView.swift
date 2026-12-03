@@ -221,13 +221,38 @@ private struct BreathSphere: View {
     }
 }
 
+private struct BreathMark: View {
+    private let side: CGFloat = 96
+
+    var body: some View {
+        TimelineView(.animation) { timeline in
+            let inhale = BreathModel.inhaleSeconds
+            let cycle = inhale + BreathModel.exhaleSeconds
+            let into = timeline.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: cycle)
+            let breathingIn = into < inhale
+            let local = breathingIn ? into : into - inhale
+            BreathSphere(
+                started: timeline.date.addingTimeInterval(-local),
+                duration: breathingIn ? inhale : BreathModel.exhaleSeconds,
+                inhaling: breathingIn,
+                word: ""
+            )
+        }
+        .scaleEffect(side / 228)
+        .frame(width: side, height: side)
+        .clipShape(Circle())
+    }
+}
+
 private struct AboutView: View {
     var onBack: () -> Void
 
     var body: some View {
         VStack(spacing: 0) {
+            BreathMark()
             Text("一口")
                 .font(.title2.weight(.semibold))
+                .padding(.top, 10)
             Text("版本 \(version)")
                 .font(.callout)
                 .foregroundStyle(.secondary)
@@ -253,7 +278,7 @@ private struct AboutView: View {
                 .padding(.top, 16)
         }
         .padding(24)
-        .frame(width: 320, height: 460)
+        .frame(width: 320, height: 560)
     }
 
     private var version: String {

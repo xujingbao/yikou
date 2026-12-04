@@ -4,13 +4,7 @@ struct BreathView: View {
     @ObservedObject var model: BreathModel
 
     var body: some View {
-        Group {
-            if model.showingAbout {
-                AboutView { model.closeAbout() }
-            } else {
-                session
-            }
-        }
+        session
     }
 
     private var session: some View {
@@ -77,12 +71,12 @@ private struct BreathSphere: View {
             let sample = sample(at: timeline.date)
             ZStack {
                 Canvas { graphics, size in
-                    draw(sample, in: graphics, size: size)
+                    draw(sample, clock: timeline.date.timeIntervalSinceReferenceDate, in: graphics, size: size)
                 }
                 Text(word)
                     .font(.system(size: 18, weight: .medium, design: .rounded))
                     .foregroundStyle(.white)
-                    .shadow(color: glow.opacity(0.9), radius: sample.fill > 0.55 ? 10 : 3)
+                    .shadow(color: glow.opacity(0.45 + 0.45 * sample.fill), radius: 3 + 7 * sample.fill)
             }
         }
         .frame(width: 228, height: 228)
@@ -126,10 +120,17 @@ private struct BreathSphere: View {
 
     private func fill(_ sample: Sample, lag: Double) -> Double {
         let shaped = ease(min(1, max(0, sample.elapsed - lag) / sample.span))
-        return sample.inhaling ? shaped : 1 - shaped
+        let value = sample.inhaling ? shaped : 1 - shaped
+        let remain = sample.span - sample.elapsed
+        let settle = 0.55
+        if remain >= settle {
+            return value
+        }
+        let end = sample.inhaling ? 1.0 : 0.0
+        return value + (end - value) * ease((settle - remain) / settle)
     }
 
-    private func draw(_ sample: Sample, in graphics: GraphicsContext, size: CGSize) {
+    private func draw(_ sample: Sample, clock: Double, in graphics: GraphicsContext, size: CGSize) {
         let center = CGPoint(x: size.width / 2, y: size.height / 2)
         let field = lerp(72, 116, sample.fill)
         graphics.fill(
@@ -143,15 +144,22 @@ private struct BreathSphere: View {
         )
         for particle in Self.particles {
             let own = fill(sample, lag: particle.lag)
-            let reach = particle.base * 104 * lerp(0.42, 1, own)
-            let drift = CGFloat(sin(sample.elapsed * 1.1 + particle.seed)) * 2.6
-            let driftY = CGFloat(cos(sample.elapsed * 0.8 + particle.seed * 1.7)) * 2.6
-            let spot = polar(center, particle.angle, reach)
+            let rate = 0.28 + (particle.seed / 24) * 0.62
+            let breathe = lerp(0.46, 1, own)
+            let radial = 1 + 0.055 * sin(clock * rate + particle.seed * 0.37)
+            let reach = particle.base * 104 * breathe * CGFloat(radial)
+            let angle = particle.angle + sin(clock * rate * 0.55 + particle.seed) * 0.22
+            let drift = CGFloat(sin(clock * rate + particle.seed)) * 6.5
+            let driftY = CGFloat(cos(clock * rate * 0.83 + particle.seed * 1.15)) * 6.5
+            let spot = polar(center, angle, reach)
             let point = CGPoint(x: spot.x + drift, y: spot.y + driftY)
-            let near = 1 - min(1, abs(Double(particle.base) - sample.fill) / 0.22)
-            let pocket = min(1, Double(reach / 28))
-            let alpha = particle.alpha * (0.18 + 0.82 * near) * (0.22 + 0.78 * pocket)
-            let diameter = particle.size * lerp(0.7, 1.35, own)
+            let delta = abs(Double(particle.base) - sample.fill)
+            let near = exp(-(delta * delta) / 0.10)
+            let pocket = smooth(Double(reach / 36))
+            let twinkle = 0.78 + 0.22 * sin(clock * rate * 1.15 + particle.seed * 0.8)
+            let alpha = particle.alpha * (0.36 + 0.64 * near) * (0.42 + 0.58 * pocket) * twinkle
+            let pulse = 0.94 + 0.06 * sin(clock * rate * 1.3 + particle.seed)
+            let diameter = particle.size * lerp(0.78, 1.28, own) * CGFloat(pulse)
             let rect = CGRect(
                 x: point.x - diameter / 2,
                 y: point.y - diameter / 2,
@@ -179,9 +187,9 @@ private struct BreathSphere: View {
             return Double(state >> 33) / Double(UInt64(1) << 31)
         }
         var items: [Particle] = []
-        items.reserveCapacity(180)
-        for index in 0..<180 {
-            let dust = index >= 132
+        items.reserveCapacity(320)
+        for index in 0..<320 {
+            let dust = index >= 220
             let lobe = Int(unit() * 5)
             let angle = dust
                 ? unit() * 2 * .pi
@@ -219,6 +227,11 @@ private struct BreathSphere: View {
     private func lerp(_ from: CGFloat, _ to: CGFloat, _ t: Double) -> CGFloat {
         from + (to - from) * CGFloat(t)
     }
+
+    private func smooth(_ t: Double) -> Double {
+        let x = min(1, max(0, t))
+        return x * x * (3 - 2 * x)
+    }
 }
 
 private struct BreathMark: View {
@@ -244,9 +257,7 @@ private struct BreathMark: View {
     }
 }
 
-private struct AboutView: View {
-    var onBack: () -> Void
-
+struct AboutPage: View {
     var body: some View {
         VStack(spacing: 0) {
             BreathMark()
@@ -261,60 +272,24 @@ private struct AboutView: View {
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
                 .padding(.top, 6)
-            VStack(alignment: .leading, spacing: 14) {
-                Text("《庄子》里写着吐故纳新：把浊气吐出去，把清气纳进来。《素问》说「肺者，气之本」。气匀了，心才静得下来。")
-                Text("这一口吸四秒，呼六秒，六次大约一分钟。呼得比吸得长，是把气慢慢放掉。")
-                Text("不计数，也不评分。")
-            }
-            .font(.system(size: 13))
-            .lineSpacing(5)
+            RisingLines(paragraphs: [
+                "《庄子》里写着吐故纳新：把浊气吐出去，把清气纳进来。《素问》说「肺者，气之本」。气匀了，心才静得下来。",
+                "这一口呼得比吸得长，是把气慢慢放掉，不是较劲。不计数，也不评分。做完就好。",
+                "AI 把事情做快了，核对、选择和切换却堆回来，人越用越停不下来，注意力碎掉，气也乱了。这一口呼吸，是把气慢慢放回去。",
+            ])
             .padding(.top, 18)
             Spacer(minLength: 12)
             Text("© 2026 UEC Studio")
                 .font(.callout)
                 .foregroundStyle(.secondary)
-            Button("返回", action: onBack)
-                .buttonStyle(.borderedProminent)
-                .padding(.top, 16)
+                .padding(.top, 12)
         }
-        .padding(24)
-        .frame(width: 320, height: 560)
+        .padding(.horizontal, 28)
+        .padding(.vertical, 20)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 
     private var version: String {
         Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0.1.0"
-    }
-}
-
-struct MenuView: View {
-    @ObservedObject var model: BreathModel
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Text(menuTitle)
-                .font(.headline)
-            Button(model.running ? "结束" : "开始") {
-                model.toggle()
-            }
-            Button("关于") {
-                model.openAbout()
-            }
-            Toggle("提示音", isOn: $model.soundOn)
-            Divider()
-            Button("退出") {
-                NSApp.terminate(nil)
-            }
-        }
-        .padding(14)
-        .frame(width: 220)
-    }
-
-    private var menuTitle: String {
-        switch model.step {
-        case .inhale: "吸气"
-        case .exhale: "呼气"
-        case .done: "好了"
-        case .idle: "跟着呼吸一分钟"
-        }
     }
 }

@@ -1,4 +1,5 @@
 import AppKit
+import ServiceManagement
 import SwiftUI
 
 @MainActor
@@ -15,15 +16,38 @@ final class BreathModel: ObservableObject {
     static let inhaleSeconds: Double = 4
     static let exhaleSeconds: Double = 6
     static let cycles = 6
+    private static let soundKey = "yikou.soundOn"
+    private static let hotKeyCodeKey = "yikou.hotKeyCode"
+    private static let hotKeyModsKey = "yikou.hotKeyModifiers"
 
     @Published var step: Step = .idle
     @Published var expanded = false
     @Published var phaseDuration: Double = inhaleSeconds
     @Published var phaseBegan = Date()
-    @Published var soundOn = false
-    @Published var showingAbout = false
+    @Published var soundOn: Bool = UserDefaults.standard.bool(forKey: soundKey) {
+        didSet { UserDefaults.standard.set(soundOn, forKey: Self.soundKey) }
+    }
+    @Published var launchAtLoginOn = false
+    @Published var launchAtLoginMessage: String?
+    @Published var hotKeyCode: UInt16 = BreathHotKey.defaultKeyCode
+    @Published var hotKeyModifiers: UInt32 = BreathHotKey.defaultModifiers
+    @Published var hotKeyMessage: String?
+
+    var hotKeyLabel: String {
+        BreathHotKey.label(keyCode: hotKeyCode, modifiers: hotKeyModifiers)
+    }
 
     var running: Bool { step == .inhale || step == .exhale }
+
+    private init() {
+        let defaults = UserDefaults.standard
+        guard defaults.object(forKey: Self.hotKeyCodeKey) != nil else { return }
+        let code = UInt16(defaults.integer(forKey: Self.hotKeyCodeKey))
+        let mods = UInt32(defaults.integer(forKey: Self.hotKeyModsKey))
+        guard BreathHotKey.accepts(keyCode: code, modifiers: mods) else { return }
+        hotKeyCode = code
+        hotKeyModifiers = mods
+    }
 
     private var task: Task<Void, Never>?
 
@@ -36,19 +60,67 @@ final class BreathModel: ObservableObject {
     }
 
     func start() {
-        showingAbout = false
         task?.cancel()
         task = Task { await run() }
     }
 
-    func openAbout() {
-        showingAbout = true
-        BreathPanelController.shared.present(height: 560)
+    func setShortcut(keyCode: UInt16, modifiers: UInt32) -> Bool {
+        if let rejection = BreathHotKey.rejection(keyCode: keyCode, modifiers: modifiers) {
+            hotKeyMessage = rejection
+            return false
+        }
+        guard BreathHotKey.use(keyCode: keyCode, modifiers: modifiers, retry: false) else {
+            hotKeyMessage = "这个快捷键被占用了。"
+            return false
+        }
+        hotKeyCode = keyCode
+        hotKeyModifiers = modifiers
+        let defaults = UserDefaults.standard
+        defaults.set(Int(keyCode), forKey: Self.hotKeyCodeKey)
+        defaults.set(Int(modifiers), forKey: Self.hotKeyModsKey)
+        hotKeyMessage = nil
+        return true
     }
 
-    func closeAbout() {
-        showingAbout = false
-        BreathPanelController.shared.present(height: 360)
+    /// 立刻开始。正在吸气或呼气时不重来。
+    func beginQuick() {
+        if running {
+            BreathPanelController.shared.show()
+            return
+        }
+        start()
+    }
+
+    func refreshLoginStatus() {
+        applyLoginStatus()
+    }
+
+    func setLaunchAtLogin(_ enabled: Bool) {
+        var failure: String?
+        do {
+            if enabled {
+                try SMAppService.mainApp.register()
+            } else {
+                try SMAppService.mainApp.unregister()
+            }
+        } catch {
+            failure = "没能更新登录项。可以把一口拖进「应用程序」文件夹后再试。"
+        }
+        applyLoginStatus(failure: failure)
+    }
+
+    private func applyLoginStatus(failure: String? = nil) {
+        switch SMAppService.mainApp.status {
+        case .enabled:
+            launchAtLoginOn = true
+            launchAtLoginMessage = nil
+        case .requiresApproval:
+            launchAtLoginOn = true
+            launchAtLoginMessage = "请到「系统设置 → 通用 → 登录项与扩展」里允许一口。"
+        default:
+            launchAtLoginOn = false
+            launchAtLoginMessage = failure
+        }
     }
 
     func stop() {
@@ -61,7 +133,6 @@ final class BreathModel: ObservableObject {
         task = nil
         step = .idle
         expanded = false
-        showingAbout = false
     }
 
     private func run() async {

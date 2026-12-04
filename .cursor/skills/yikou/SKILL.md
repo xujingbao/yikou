@@ -14,16 +14,18 @@ description: >-
 ## 行为
 
 - 菜单栏，`LSUIElement`，accessory，没有 Dock。菜单标题是阶段文字：一口 / 吸气 / 呼气。
+- 全局快捷键是 Carbon，默认 ⌘Y，可在设置里改。签名 `0x79696B6F`。`RegisterEventHotKey` 挂 `GetEventDispatcherTarget()`。键码和修饰键记在 `yikou.hotKeyCode`、`yikou.hotKeyModifiers`。必须带 ⌘、⌥ 或 ⌃。不要接受单独的 ⌘L，那是屏憩的。
+- `didFinish` 里 `use` 之后，下一个 runloop 再 `reinstall()`。启动失败最多重试 8 次，间隔 0.4 秒。正在吸气或呼气时再按，只把窗口带到前面，不重新开始。设置里点「更改」时先 `suspend()` 卸掉注册，否则当前快捷键（默认 ⌘Y）会直接开始，按键也进不了录制。录完或取消再 `resume()`。保存失败后还要再卸一次，因为 `use` 会把原来的键注册回去。键名用物理键码，不要用当前输入法的 Unicode 布局。拼音没有这份数据，字母会显示成只有 ⌘，并且被拒绝。
 - 节奏固定：吸 4 秒，呼 6 秒，六次。不要改比例，也不要写成古法。呼得比吸得长，是把气慢慢放掉。不计数，也不评分。
 - 六次做完显示「好了」约 1.2 秒，然后关掉。Esc、结束、关窗口走 `stop()`，不出现「好了」。
-- 提示音默认关。
+- 提示音默认关，记在 `UserDefaults` 的 `yikou.soundOn`。菜单中间是居中的大号「开始」，下面是开始快捷键和 ⌘, 设置。底部左侧是「设置」，右侧是「退出」。不要接受单独的 ⌘,，那是设置的。登录项用 `SMAppService`。节奏不进设置。
+- 设置窗口用标签分开「设置」和「关于」。关于不在呼吸窗口里。关于页顶部仍是 `BreathMark`。意义跟网页，按句断开，文字居中。一句超过画面宽度七成时，在逗号或冒号处再拆开。再匀速慢慢上移。不要停住再跳。进入关于页时，第一行从滚动区中间开始。文字可以用鼠标上下拖，拖动时停住，松开后从停下的地方继续滚。
 - `Task.sleep` 用 `do/catch`。`try?` 会吞掉取消，会话停不下来。
-- 窗口是浮动 `NSPanel`，可标题、可关闭。不要 `fullSizeContentView`，不要最小化或缩放。Esc 是 keyCode 53，只在面板为 key 时生效。
-- 关于页高度和 `openAbout()` 的 `present(height:)` 一起改。现在都是 560。平时内容高度 360。
+- 窗口是浮动 `NSPanel`，可标题、可关闭。不要 `fullSizeContentView`，不要最小化或缩放。Esc 是 keyCode 53，只在面板为 key 时生效。呼吸窗口内容高度 360。
 
 ## 画面
 
-- 紫点无序散开、收回，缓入缓出，粒子之间有延迟。不要 HUD 刻度、括号、玻璃球，也不要用深色描边。
+- 紫点无序散开、收回，缓入缓出，粒子之间有延迟。游动跟绝对时间走，换气前轻轻收到端点，不要跳。亮暗是缓坡，不要一条硬边。不要 HUD 刻度、括号、玻璃球，也不要用深色描边。
 - 「吸气」「呼气」是白色，不跟着圆缩放。
 - 关于页顶部是 `BreathMark`：圆形，没有字，用同一片粒子按 4/6 自己呼吸。不要换成静态 icns，也不要圆角矩形。
 
@@ -41,8 +43,8 @@ description: >-
 
 ## 发版
 
-- 当前版本 0.1.0。下载在 `https://uecstudio.com/yikou/Yikou-0.1.0-macOS.zip`，不放 GitHub Releases。
-- 已推送的 `v0.1.0` 不要改。要发新包就升版本、打新 tag。
+- 当前版本 0.1.2。下载在 `https://uecstudio.com/yikou/Yikou-0.1.2-macOS.zip`，不放 GitHub Releases。
+- 已推送的 `v0.1.0` 不要改。`v0.1.1` 也不要重打。要发新包就升版本。用户只说发布时，不要提交，也不要打 tag。
 - 用户没说构建或发布时，不要打包。
 - Release：`xcodebuild`，`codesign --force --sign -`。zip 前删掉 `._*`，`dot_clean -m`，再用 `COPYFILE_DISABLE=1 ditto -c -k --norsrc --keepParent`。没有沙盒。
 - zsh 里不要用名为 `status` 的变量。

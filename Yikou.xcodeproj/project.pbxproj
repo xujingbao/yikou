@@ -7,14 +7,22 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		0639E1D75A347C8C6D6C3329 /* BreathHotKey.swift in Sources */ = {isa = PBXBuildFile; fileRef = 240DD9DD61786790FC733FCF /* BreathHotKey.swift */; };
 		127B57E8C3717360585201F6 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B0553E97F7AFFE7D1E6ADB1E /* Assets.xcassets */; };
+		17A0322EAD4D4030D2434EBB /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0042175B2225284354119866 /* SettingsView.swift */; };
+		1EA155BB6F6E4F846279457A /* RisingLines.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0926DE687950389BC8E840D6 /* RisingLines.swift */; };
 		583839BE319FDB45B64CB58C /* BreathModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4135F55572D63CD68AF5F9D /* BreathModel.swift */; };
 		7F86DB750F6EC38602A1AE7F /* YikouApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8ADB21BC89442BA120643210 /* YikouApp.swift */; };
 		A9C720E3B50F984B349BF93F /* BreathView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F61C2E6854E0AEC2616F4CCD /* BreathView.swift */; };
 		E076B4F0F00470F702D9F640 /* BreathPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3A2A7063F64EA950C92F202 /* BreathPanel.swift */; };
+		E3781372C6DC7ADD931806C9 /* MenuView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CD975BA0DCC66753F3FFFB8 /* MenuView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		0042175B2225284354119866 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		0926DE687950389BC8E840D6 /* RisingLines.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RisingLines.swift; sourceTree = "<group>"; };
+		1CD975BA0DCC66753F3FFFB8 /* MenuView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuView.swift; sourceTree = "<group>"; };
+		240DD9DD61786790FC733FCF /* BreathHotKey.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BreathHotKey.swift; sourceTree = "<group>"; };
 		43145352DA20749754720F88 /* Yikou.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Yikou.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		8ADB21BC89442BA120643210 /* YikouApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YikouApp.swift; sourceTree = "<group>"; };
 		B0553E97F7AFFE7D1E6ADB1E /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -44,9 +52,13 @@
 			isa = PBXGroup;
 			children = (
 				B0553E97F7AFFE7D1E6ADB1E /* Assets.xcassets */,
+				240DD9DD61786790FC733FCF /* BreathHotKey.swift */,
 				B4135F55572D63CD68AF5F9D /* BreathModel.swift */,
 				D3A2A7063F64EA950C92F202 /* BreathPanel.swift */,
 				F61C2E6854E0AEC2616F4CCD /* BreathView.swift */,
+				1CD975BA0DCC66753F3FFFB8 /* MenuView.swift */,
+				0926DE687950389BC8E840D6 /* RisingLines.swift */,
+				0042175B2225284354119866 /* SettingsView.swift */,
 				8ADB21BC89442BA120643210 /* YikouApp.swift */,
 			);
 			path = Yikou;
@@ -122,9 +134,13 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				0639E1D75A347C8C6D6C3329 /* BreathHotKey.swift in Sources */,
 				583839BE319FDB45B64CB58C /* BreathModel.swift in Sources */,
 				E076B4F0F00470F702D9F640 /* BreathPanel.swift in Sources */,
 				A9C720E3B50F984B349BF93F /* BreathView.swift in Sources */,
+				E3781372C6DC7ADD931806C9 /* MenuView.swift in Sources */,
+				1EA155BB6F6E4F846279457A /* RisingLines.swift in Sources */,
+				17A0322EAD4D4030D2434EBB /* SettingsView.swift in Sources */,
 				7F86DB750F6EC38602A1AE7F /* YikouApp.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -268,7 +284,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 3;
 				ENABLE_APP_SANDBOX = NO;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Yikou/Info.plist;
@@ -276,7 +292,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 0.1.0;
+				MARKETING_VERSION = 0.1.2;
 				PRODUCT_BUNDLE_IDENTIFIER = com.xujingbao.yikou;
 				PRODUCT_NAME = Yikou;
 				SDKROOT = macosx;
@@ -288,7 +304,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 3;
 				ENABLE_APP_SANDBOX = NO;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Yikou/Info.plist;
@@ -296,7 +312,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 0.1.0;
+				MARKETING_VERSION = 0.1.2;
 				PRODUCT_BUNDLE_IDENTIFIER = com.xujingbao.yikou;
 				PRODUCT_NAME = Yikou;
 				SDKROOT = macosx;

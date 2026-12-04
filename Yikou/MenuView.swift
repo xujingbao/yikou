@@ -13,37 +13,40 @@ struct MenuView: View {
         }
         .padding(14)
         .frame(width: 332)
+        .preferredColorScheme(model.theme.colorScheme)
+        .onAppear { model.theme.apply() }
     }
 
     private var status: some View {
         VStack(spacing: 12) {
-            Text("一口")
+            Text(model.s("一口", "Yikou"))
                 .font(.headline)
             Text(subtitle)
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .lineLimit(1)
-            Button(model.running ? "结束" : "开始") {
+            Button(model.running ? model.s("结束", "End") : model.s("开始", "Start")) {
                 model.toggle()
             }
             .buttonStyle(.borderedProminent)
+            .tint(model.skin.accent)
             .controlSize(.large)
             .frame(minWidth: 140)
         }
         .padding(.vertical, 16)
         .frame(maxWidth: .infinity)
         .background(
-            Color(red: 0.55, green: 0.32, blue: 0.96).opacity(0.09),
+            model.skin.accent.opacity(0.09),
             in: RoundedRectangle(cornerRadius: 14, style: .continuous)
         )
     }
 
     private var shortcuts: some View {
         HStack(spacing: 16) {
-            Text("\(model.hotKeyLabel) 开始")
-                .help("立刻开始这一口")
-            Text("⌘, 设置")
-                .help("打开设置")
+            Text(model.s("\(model.hotKeyLabel) 开始", "\(model.hotKeyLabel) start"))
+                .help(model.s("立刻开始这一口", "Start this breath"))
+            Text(model.s("⌘, 设置", "⌘, Settings"))
+                .help(model.s("打开设置", "Open Settings"))
         }
         .font(.caption)
         .foregroundStyle(.tertiary)
@@ -52,11 +55,11 @@ struct MenuView: View {
 
     private var footer: some View {
         HStack {
-            Button("设置") { openSettings() }
+            Button(model.s("设置", "Settings")) { openSettings() }
                 .buttonStyle(.bordered)
                 .keyboardShortcut(",", modifiers: .command)
             Spacer()
-            Button("退出") { NSApp.terminate(nil) }
+            Button(model.s("退出", "Quit")) { NSApp.terminate(nil) }
                 .buttonStyle(.borderless)
                 .foregroundStyle(.secondary)
         }
@@ -77,15 +80,17 @@ struct MenuView: View {
     }
 
     private var settingsWindow: NSWindow? {
-        NSApp.windows.first { $0.title == "一口设置" }
+        NSApp.windows.first {
+            $0.identifier?.rawValue == Language.settingsWindowID || $0.title == "一口设置" || $0.title == "Yikou Settings"
+        }
     }
 
     private var subtitle: String {
         switch model.step {
-        case .inhale: "吸气"
-        case .exhale: "呼气"
-        case .done: "好了"
-        case .idle: "跟着呼吸一分钟"
+        case .inhale: model.s("吸气", "Inhale")
+        case .exhale: model.s("呼气", "Exhale")
+        case .done: model.s("好了", "Done")
+        case .idle: model.s("跟着呼吸一分钟", "Breathe for one minute")
         }
     }
 }

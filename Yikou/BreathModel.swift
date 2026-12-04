@@ -20,6 +20,28 @@ final class BreathModel: ObservableObject {
     private static let hotKeyCodeKey = "yikou.hotKeyCode"
     private static let hotKeyModsKey = "yikou.hotKeyModifiers"
 
+    @Published var theme: ThemeChoice = ThemeChoice.stored {
+        didSet {
+            guard theme != oldValue else { return }
+            theme.store()
+            theme.apply()
+        }
+    }
+    @Published var skin: BreathSkin = BreathSkin.stored {
+        didSet {
+            guard skin != oldValue else { return }
+            skin.store()
+        }
+    }
+    @Published var languageChoice: LanguageChoice = Language.choice {
+        didSet {
+            guard languageChoice != oldValue else { return }
+            Language.choice = languageChoice
+            Language.retitle()
+            refreshLoginStatus()
+        }
+    }
+
     @Published var step: Step = .idle
     @Published var expanded = false
     @Published var phaseDuration: Double = inhaleSeconds
@@ -31,10 +53,25 @@ final class BreathModel: ObservableObject {
     @Published var launchAtLoginMessage: String?
     @Published var hotKeyCode: UInt16 = BreathHotKey.defaultKeyCode
     @Published var hotKeyModifiers: UInt32 = BreathHotKey.defaultModifiers
-    @Published var hotKeyMessage: String?
+    @Published var hotKeyRejection: HotKeyRejection?
 
     var hotKeyLabel: String {
         BreathHotKey.label(keyCode: hotKeyCode, modifiers: hotKeyModifiers)
+    }
+
+    func s(_ zh: String, _ en: String) -> String {
+        Language.chinese(languageChoice) ? zh : en
+    }
+
+    var hotKeyMessage: String? {
+        switch hotKeyRejection {
+        case .pingqi: s("⌘L 是屏憩的。", "⌘L belongs to PingQi.")
+        case .settings: s("⌘, 是设置的。", "⌘, opens Settings.")
+        case .modifier: s("需要带上 ⌘、⌥ 或 ⌃。", "Include ⌘, ⌥, or ⌃.")
+        case .unusable: s("这个键不能用作快捷键。", "This key can’t be a shortcut.")
+        case .taken: s("这个快捷键被占用了。", "That shortcut is already used.")
+        case nil: nil
+        }
     }
 
     var running: Bool { step == .inhale || step == .exhale }
@@ -66,11 +103,11 @@ final class BreathModel: ObservableObject {
 
     func setShortcut(keyCode: UInt16, modifiers: UInt32) -> Bool {
         if let rejection = BreathHotKey.rejection(keyCode: keyCode, modifiers: modifiers) {
-            hotKeyMessage = rejection
+            hotKeyRejection = rejection
             return false
         }
         guard BreathHotKey.use(keyCode: keyCode, modifiers: modifiers, retry: false) else {
-            hotKeyMessage = "这个快捷键被占用了。"
+            hotKeyRejection = .taken
             return false
         }
         hotKeyCode = keyCode
@@ -78,7 +115,7 @@ final class BreathModel: ObservableObject {
         let defaults = UserDefaults.standard
         defaults.set(Int(keyCode), forKey: Self.hotKeyCodeKey)
         defaults.set(Int(modifiers), forKey: Self.hotKeyModsKey)
-        hotKeyMessage = nil
+        hotKeyRejection = nil
         return true
     }
 
@@ -104,7 +141,7 @@ final class BreathModel: ObservableObject {
                 try SMAppService.mainApp.unregister()
             }
         } catch {
-            failure = "没能更新登录项。可以把一口拖进「应用程序」文件夹后再试。"
+            failure = s("没能更新登录项。可以把一口拖进「应用程序」文件夹后再试。", "The login item could not be changed. Move Yikou into Applications and try again.")
         }
         applyLoginStatus(failure: failure)
     }
@@ -116,7 +153,7 @@ final class BreathModel: ObservableObject {
             launchAtLoginMessage = nil
         case .requiresApproval:
             launchAtLoginOn = true
-            launchAtLoginMessage = "请到「系统设置 → 通用 → 登录项与扩展」里允许一口。"
+            launchAtLoginMessage = s("请到「系统设置 → 通用 → 登录项与扩展」里允许一口。", "Allow Yikou in System Settings → General → Login Items & Extensions.")
         default:
             launchAtLoginOn = false
             launchAtLoginMessage = failure

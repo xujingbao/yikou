@@ -1,6 +1,14 @@
 import AppKit
 import Carbon
 
+enum HotKeyRejection: Equatable {
+    case pingqi
+    case settings
+    case modifier
+    case unusable
+    case taken
+}
+
 /// 全局快捷键：立刻开始这一口。不占用屏憩的 ⌘L，也不依赖辅助功能权限。
 /// 必须挂在事件分发器上。挂在应用目标上时，菜单栏应用在被点开之前收不到按键。
 enum BreathHotKey {
@@ -67,18 +75,18 @@ enum BreathHotKey {
         rejection(keyCode: keyCode, modifiers: modifiers) == nil
     }
 
-    static func rejection(keyCode: UInt16, modifiers: UInt32) -> String? {
+    static func rejection(keyCode: UInt16, modifiers: UInt32) -> HotKeyRejection? {
         if keyCode == UInt16(kVK_ANSI_L), modifiers == UInt32(cmdKey) {
-            return "⌘L 是屏憩的。"
+            return .pingqi
         }
         if keyCode == UInt16(kVK_ANSI_Comma), modifiers == UInt32(cmdKey) {
-            return "⌘, 是设置的。"
+            return .settings
         }
         if modifiers & UInt32(cmdKey | optionKey | controlKey) == 0 {
-            return "需要带上 ⌘、⌥ 或 ⌃。"
+            return .modifier
         }
         if glyph(for: keyCode) == nil {
-            return "这个键不能用作快捷键。"
+            return .unusable
         }
         return nil
     }
@@ -155,14 +163,17 @@ enum BreathHotKey {
         0x16: "6", 0x1A: "7", 0x1C: "8", 0x19: "9", 0x1D: "0",
         0x18: "=", 0x1B: "-", 0x1E: "]", 0x21: "[", 0x27: "'",
         0x29: ";", 0x2A: "\\", 0x2B: ",", 0x2C: "/", 0x2F: ".",
-        0x32: "`", 0x31: "空格", 0x24: "↩", 0x30: "⇥", 0x33: "⌫", 0x75: "⌦",
+        0x32: "`", 0x31: " ", 0x24: "↩", 0x30: "⇥", 0x33: "⌫", 0x75: "⌦",
         0x7B: "←", 0x7C: "→", 0x7D: "↓", 0x7E: "↑",
         0x7A: "F1", 0x78: "F2", 0x63: "F3", 0x76: "F4", 0x60: "F5", 0x61: "F6",
         0x62: "F7", 0x64: "F8", 0x65: "F9", 0x6D: "F10", 0x67: "F11", 0x6F: "F12",
     ]
 
     private static func glyph(for keyCode: UInt16) -> String? {
-        if let text = keyGlyphs[keyCode] { return text }
+        if let text = keyGlyphs[keyCode] {
+            if keyCode == 0x31 || text == " " { return Language.s("空格", "Space") }
+            return text
+        }
         guard let source = TISCopyCurrentASCIICapableKeyboardLayoutInputSource()?.takeRetainedValue(),
               let property = TISGetInputSourceProperty(source, kTISPropertyUnicodeKeyLayoutData)
         else { return nil }
@@ -186,7 +197,7 @@ enum BreathHotKey {
         )
         guard status == noErr, length > 0 else { return nil }
         let text = String(utf16CodeUnits: chars, count: length)
-        if text == " " { return "空格" }
+        if text == " " { return Language.s("空格", "Space") }
         guard text.unicodeScalars.allSatisfy({ !CharacterSet.controlCharacters.contains($0) }) else { return nil }
         if text.count == 1, let character = text.first, character.isLetter {
             return String(character).uppercased()

@@ -13,6 +13,7 @@ final class BreathPanelController: NSObject, NSWindowDelegate {
 
     func present(height: CGFloat) {
         let panel = ensurePanel()
+        panel.title = Language.s("一口", "Yikou")
         panel.setContentSize(NSSize(width: 320, height: height))
         if !panel.isVisible {
             panel.center()
@@ -37,7 +38,8 @@ final class BreathPanelController: NSObject, NSWindowDelegate {
             backing: .buffered,
             defer: false
         )
-        panel.title = "一口"
+        panel.title = Language.s("一口", "Yikou")
+        panel.appearance = BreathModel.shared.theme.nsAppearance
         panel.level = .floating
         panel.isFloatingPanel = true
         panel.hidesOnDeactivate = false

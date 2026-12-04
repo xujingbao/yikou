@@ -14,35 +14,57 @@ struct SettingsView: View {
         TabView(selection: $tab) {
             settingsPage
                 .tag(SettingsTab.general)
-                .tabItem { Label("设置", systemImage: "gearshape") }
-            AboutPage()
+                .tabItem { Label(model.s("设置", "Settings"), systemImage: "gearshape") }
+            AboutPage(model: model)
                 .id(aboutEntry)
                 .tag(SettingsTab.about)
-                .tabItem { Label("关于", systemImage: "info.circle") }
+                .tabItem { Label(model.s("关于", "About"), systemImage: "info.circle") }
         }
-        .frame(width: 440, height: 500)
-        .onAppear { model.refreshLoginStatus() }
+        .frame(width: 440, height: 640)
+        .preferredColorScheme(model.theme.colorScheme)
+        .onAppear {
+            model.refreshLoginStatus()
+            Language.retitle()
+            model.theme.apply()
+        }
         .onChange(of: tab) { _, new in
             if new == .about { aboutEntry += 1 }
+        }
+        .onChange(of: model.languageChoice) { _, _ in
+            aboutEntry += 1
+            Language.retitle()
         }
     }
 
     private var settingsPage: some View {
         Form {
             Section {
-                LabeledContent("快捷键") {
+                Picker(model.s("语言", "Language"), selection: $model.languageChoice) {
+                    Text(model.s("跟随系统", "System")).tag(LanguageChoice.system)
+                    Text("中文").tag(LanguageChoice.zh)
+                    Text("English").tag(LanguageChoice.en)
+                }
+                Picker(model.s("主题", "Theme"), selection: $model.theme) {
+                    Text(model.s("跟随系统", "System")).tag(ThemeChoice.system)
+                    Text(model.s("亮色", "Light")).tag(ThemeChoice.light)
+                    Text(model.s("暗色", "Dark")).tag(ThemeChoice.dark)
+                }
+                skinPicker
+            }
+            Section {
+                LabeledContent(model.s("快捷键", "Shortcut")) {
                     HotKeyRecorder(model: model)
                 }
             } footer: {
-                Text(model.hotKeyMessage ?? "正在进行时再按，不会重来。")
+                Text(model.hotKeyMessage ?? model.s("正在进行时再按，不会重来。", "Pressing again during a breath does not restart it."))
             }
             Section {
-                Toggle("提示音", isOn: $model.soundOn)
+                Toggle(model.s("提示音", "Sound"), isOn: $model.soundOn)
             } footer: {
-                Text("吸气和呼气交换时有一声很轻的提示。")
+                Text(model.s("吸气和呼气交换时有一声很轻的提示。", "A very quiet tone marks the turn from inhale to exhale."))
             }
             Section {
-                Toggle("登录时启动", isOn: launchAtLogin)
+                Toggle(model.s("登录时启动", "Open at login"), isOn: launchAtLogin)
                 if let message = model.launchAtLoginMessage {
                     Text(message)
                         .font(.caption)
@@ -50,10 +72,33 @@ struct SettingsView: View {
                         .fixedSize(horizontal: false, vertical: true)
                 }
             } footer: {
-                Text("登录后在菜单栏里等着。")
+                Text(model.s("登录后在菜单栏里等着。", "It waits in the menu bar after you log in."))
             }
         }
         .formStyle(.grouped)
+    }
+
+    private var skinPicker: some View {
+        LabeledContent(model.s("皮肤", "Skin")) {
+            HStack(spacing: 8) {
+                ForEach(BreathSkin.allCases) { skin in
+                    Button {
+                        model.skin = skin
+                    } label: {
+                        Circle()
+                            .fill(skin.accent)
+                            .frame(width: 16, height: 16)
+                            .padding(3)
+                            .overlay {
+                                Circle()
+                                    .strokeBorder(model.skin == skin ? Color.primary : Color.clear, lineWidth: 1.5)
+                            }
+                    }
+                    .buttonStyle(.plain)
+                    .help(skin.name(chinese: Language.chinese(model.languageChoice)))
+                }
+            }
+        }
     }
 
     private var launchAtLogin: Binding<Bool> {
@@ -71,17 +116,17 @@ private struct HotKeyRecorder: View {
 
     var body: some View {
         HStack(spacing: 8) {
-            Text(recording ? "请按键" : model.hotKeyLabel)
+            Text(recording ? model.s("请按键", "Press a key") : model.hotKeyLabel)
                 .font(.body.monospaced())
                 .frame(minWidth: 72, alignment: .trailing)
-            Button(recording ? "取消" : "更改") {
+            Button(recording ? model.s("取消", "Cancel") : model.s("更改", "Change")) {
                 recording.toggle()
             }
         }
         .onChange(of: recording) { _, isRecording in
             removeMonitor()
             if isRecording {
-                model.hotKeyMessage = nil
+                model.hotKeyRejection = nil
                 BreathHotKey.suspend()
                 monitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { event in
                     capture(event)

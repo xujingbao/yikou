@@ -10,15 +10,15 @@ struct YikouApp: App {
         MenuBarExtra {
             MenuView(model: model)
         } label: {
-            Text(model.step == .inhale ? "吸气" : model.step == .exhale ? "呼气" : "一口")
+            Text(model.step == .inhale ? model.s("吸气", "Inhale") : model.step == .exhale ? model.s("呼气", "Exhale") : model.s("一口", "Yikou"))
         }
         .menuBarExtraStyle(.window)
 
-        Window("一口设置", id: "settings") {
+        Window(model.s("一口设置", "Yikou Settings"), id: "settings") {
             SettingsView(model: model)
         }
         .windowResizability(.contentSize)
-        .defaultSize(width: 440, height: 500)
+        .defaultSize(width: 440, height: 640)
     }
 }
 

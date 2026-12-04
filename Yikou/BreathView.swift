@@ -14,16 +14,17 @@ struct BreathView: View {
             } else {
                 idle
             }
-            Button(model.running ? "结束" : "开始") {
+            Button(model.running ? model.s("结束", "End") : model.s("开始", "Start")) {
                 model.toggle()
             }
             .buttonStyle(.borderedProminent)
+            .tint(model.skin.accent)
             .controlSize(.large)
             .padding(.top, 8)
             HStack {
-                Text(model.running ? "Esc 结束" : "")
+                Text(model.running ? model.s("Esc 结束", "Esc to end") : "")
                 Spacer()
-                Toggle("提示音", isOn: $model.soundOn)
+                Toggle(model.s("提示音", "Sound"), isOn: $model.soundOn)
                     .toggleStyle(.checkbox)
             }
             .font(.caption)
@@ -32,14 +33,15 @@ struct BreathView: View {
         }
         .padding(24)
         .frame(width: 320, height: 360)
+        .preferredColorScheme(model.theme.colorScheme)
     }
 
     private var idle: some View {
         VStack(spacing: 8) {
             Spacer(minLength: 0)
-            Text(model.step == .done ? "好了" : "一口")
+            Text(model.step == .done ? model.s("好了", "Done") : model.s("一口", "Yikou"))
                 .font(.title2.weight(.semibold))
-            Text(model.step == .done ? "这一分钟到了。" : "跟着呼吸一分钟。")
+            Text(model.step == .done ? model.s("这一分钟到了。", "That minute is done.") : model.s("跟着呼吸一分钟。", "Breathe for one minute."))
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
             Spacer(minLength: 0)
@@ -49,22 +51,24 @@ struct BreathView: View {
 
     private var stage: some View {
         BreathSphere(
+            skin: model.skin,
             started: model.phaseBegan,
             duration: model.phaseDuration,
             inhaling: model.step == .inhale,
-            word: model.step == .inhale ? "吸气" : "呼气"
+            word: model.step == .inhale ? model.s("吸气", "Inhale") : model.s("呼气", "Exhale")
         )
         .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 }
 
 private struct BreathSphere: View {
+    var skin: BreathSkin
     var started: Date
     var duration: Double
     var inhaling: Bool
     var word: String
 
-    private let glow = Color(red: 0.55, green: 0.32, blue: 0.96)
+    private var glow: Color { skin.accent }
 
     var body: some View {
         TimelineView(.animation) { timeline in
@@ -171,13 +175,7 @@ private struct BreathSphere: View {
     }
 
     private func toneColor(_ tone: Double) -> Color {
-        let deep = (red: 0.48, green: 0.18, blue: 0.86)
-        let light = (red: 0.89, green: 0.76, blue: 1.0)
-        return Color(
-            red: deep.red + (light.red - deep.red) * tone,
-            green: deep.green + (light.green - deep.green) * tone,
-            blue: deep.blue + (light.blue - deep.blue) * tone
-        )
+        skin.deep.mix(skin.light, tone)
     }
 
     private static func makeParticles() -> [Particle] {
@@ -235,6 +233,7 @@ private struct BreathSphere: View {
 }
 
 private struct BreathMark: View {
+    var skin: BreathSkin
     private let side: CGFloat = 96
 
     var body: some View {
@@ -245,6 +244,7 @@ private struct BreathMark: View {
             let breathingIn = into < inhale
             let local = breathingIn ? into : into - inhale
             BreathSphere(
+                skin: skin,
                 started: timeline.date.addingTimeInterval(-local),
                 duration: breathingIn ? inhale : BreathModel.exhaleSeconds,
                 inhaling: breathingIn,
@@ -258,25 +258,23 @@ private struct BreathMark: View {
 }
 
 struct AboutPage: View {
+    @ObservedObject var model: BreathModel
+
     var body: some View {
         VStack(spacing: 0) {
-            BreathMark()
-            Text("一口")
+            BreathMark(skin: model.skin)
+            Text(model.s("一口", "Yikou"))
                 .font(.title2.weight(.semibold))
                 .padding(.top, 10)
-            Text("版本 \(version)")
+            Text(model.s("版本 \(version)", "Version \(version)"))
                 .font(.callout)
                 .foregroundStyle(.secondary)
                 .padding(.top, 4)
-            Text("跟着呼吸一分钟。")
+            Text(model.s("跟着呼吸一分钟。", "Breathe for one minute."))
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
                 .padding(.top, 6)
-            RisingLines(paragraphs: [
-                "《庄子》里写着吐故纳新：把浊气吐出去，把清气纳进来。《素问》说「肺者，气之本」。气匀了，心才静得下来。",
-                "这一口呼得比吸得长，是把气慢慢放掉，不是较劲。不计数，也不评分。做完就好。",
-                "AI 把事情做快了，核对、选择和切换却堆回来，人越用越停不下来，注意力碎掉，气也乱了。这一口呼吸，是把气慢慢放回去。",
-            ])
+            RisingLines(paragraphs: Language.chinese(model.languageChoice) ? chineseMeaning : englishMeaning)
             .padding(.top, 18)
             Spacer(minLength: 12)
             Text("© 2026 UEC Studio")
@@ -291,5 +289,21 @@ struct AboutPage: View {
 
     private var version: String {
         Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0.1.0"
+    }
+
+    private var chineseMeaning: [String] {
+        [
+            "《庄子》里写着吐故纳新：把浊气吐出去，把清气纳进来。《素问》说「肺者，气之本」。气匀了，心才静得下来。",
+            "这一口呼得比吸得长，是把气慢慢放掉，不是较劲。不计数，也不评分。做完就好。",
+            "AI 把事情做快了，核对、选择和切换却堆回来，人越用越停不下来，注意力碎掉，气也乱了。这一口呼吸，是把气慢慢放回去。",
+        ]
+    }
+
+    private var englishMeaning: [String] {
+        [
+            "The Zhuangzi writes of breathing out the stale and drawing in the fresh. The Suwen says the lung is the root of qi. When the breath is even, the mind can be still.",
+            "This exhale is longer than the inhale. It lets the breath out slowly. There is no count and no score. When it is done, it is done.",
+            "AI made the work faster. Checking, choosing, and switching piled back up, and it got harder to stop. Attention came apart, and the breath with it. This breath puts it back.",
+        ]
     }
 }

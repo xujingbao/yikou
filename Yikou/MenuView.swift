@@ -3,12 +3,20 @@ import SwiftUI
 
 struct MenuView: View {
     @ObservedObject var model: BreathModel
+    private let updates = UpdateCenter.shared
     @Environment(\.openWindow) private var openWindow
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             status
             shortcuts
+            if case .available(let version, let url) = updates.state {
+                Button(model.s("有新版本 \(version)", "Version \(version) is available")) {
+                    updates.open(url)
+                }
+                .buttonStyle(.bordered)
+                .controlSize(.small)
+            }
             footer
         }
         .padding(14)

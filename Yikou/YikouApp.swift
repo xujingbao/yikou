@@ -30,6 +30,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSApp.setActivationPolicy(.accessory)
         BreathPanelController.shared.installEscape()
+        Task { @MainActor in
+            UpdateCenter.shared.check(reportFailure: false)
+        }
         BreathHotKey.use(
             keyCode: BreathModel.shared.hotKeyCode,
             modifiers: BreathModel.shared.hotKeyModifiers,

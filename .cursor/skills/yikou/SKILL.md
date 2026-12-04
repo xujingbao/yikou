@@ -46,8 +46,11 @@ description: >-
 
 ## 发版
 
-- 当前版本 0.1.3。下载在 `https://uecstudio.com/yikou/Yikou-0.1.3-macOS.zip`，不放 GitHub Releases。
-- 已推送的 `v0.1.0` 不要改。`v0.1.1` 也不要重打。要发新包就升版本。用户只说发布时，不要提交，也不要打 tag。
-- 用户没说构建或发布时，不要打包。
-- Release：`xcodebuild`，`codesign --force --sign -`。zip 前删掉 `._*`，`dot_clean -m`，再用 `COPYFILE_DISABLE=1 ditto -c -k --norsrc --keepParent`。没有沙盒。
+本机不构建，也不打 zip。构建只在远端 GitHub Actions，runner 与屏憩相同，是 `xcode-27`。推送 tag `v*` 后触发。不要在这台 Mac 上执行 `xcodebuild` 来发版。
+
+- 当前版本 0.1.4。下载只在 `https://uecstudio.com/yikou/Yikou-0.1.4-macOS.zip`。网页和 `version.json` 都只用这个地址。不要把下载链到 GitHub Releases，也不要把 Release 附件当作安装包。
+- 远端打好包后，把 zip 放到服务器 `/opt/1panel/www/sites/uecstudio/index/yikou/`。直接 scp 进站点目录会被拒绝：先传到 `601127-work:/tmp/`，再 `sudo -n cp` 进去并 `chmod 644`。旧 zip 留在服务器上。
+- 检查更新读 `https://uecstudio.com/yikou/version.json`，字段是 `version` 和 `url`。`url` 必须是上面的本站 zip。关于页可手动检查。启动时静默查一次，失败不提示。有新版本时菜单给出下载。
+- 已推送的 `v0.1.0` 不要改。`v0.1.1` 也不要重打。要发新包就升版本，用新 tag。用户没说发布时，不要推 tag。用户只说发布时，不要为发版单独提交。
+- 工作流里的 Release 用 ad-hoc 签名 `codesign --force --sign -`。没有沙盒。zip 前删掉 `._*`，`dot_clean -m`，再用 `COPYFILE_DISABLE=1 ditto -c -k --norsrc --keepParent`。
 - zsh 里不要用名为 `status` 的变量。

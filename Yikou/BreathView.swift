@@ -270,6 +270,8 @@ struct AboutPage: View {
                 .font(.callout)
                 .foregroundStyle(.secondary)
                 .padding(.top, 4)
+            UpdateControls(chinese: Language.chinese(model.languageChoice))
+                .padding(.top, 10)
             Text(model.s("跟着呼吸一分钟。", "Breathe for one minute."))
                 .font(.subheadline)
                 .foregroundStyle(.secondary)

@@ -3,6 +3,7 @@ options:
   bundleIdPrefix: com.xujingbao
   deploymentTarget:
     macOS: "14.0"
+    iOS: "17.0"
   developmentLanguage: zh-Hans
   createIntermediateGroups: true
 settings:
@@ -23,6 +24,7 @@ targets:
       - path: Yikou
         excludes:
           - Info.plist
+      - path: Shared
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.xujingbao.yikou
@@ -36,10 +38,89 @@ targets:
         LD_RUNPATH_SEARCH_PATHS:
           - "$(inherited)"
           - "@executable_path/../Frameworks"
+  YikouMobile:
+    type: application
+    platform: iOS
+    sources:
+      - path: iOS
+        excludes:
+          - Info.plist
+      - path: Shared
+    dependencies:
+      - target: YikouWidget
+    info:
+      path: iOS/Info.plist
+      properties:
+        CFBundleDisplayName: 一口
+        CFBundleDevelopmentRegion: zh-Hans
+        LSApplicationCategoryType: public.app-category.healthcare-fitness
+        UILaunchScreen: {}
+        UIRequiresFullScreen: false
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        CFBundleURLTypes:
+          - CFBundleURLName: com.xujingbao.yikou
+            CFBundleURLSchemes:
+              - yikou
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.xujingbao.yikou
+        PRODUCT_NAME: Yikou
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_IDENTITY: "Apple Development"
+        CODE_SIGNING_REQUIRED: "YES"
+        DEVELOPMENT_TEAM: ""
+  YikouWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: iOSWidget
+        excludes:
+          - Info.plist
+      - path: Shared/BreathRhythm.swift
+      - path: Shared/BreathSphere.swift
+      - path: Shared/Preferences.swift
+      - path: Shared/Skin.swift
+    info:
+      path: iOSWidget/Info.plist
+      properties:
+        CFBundleDisplayName: 一口
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.xujingbao.yikou.widget
+        PRODUCT_NAME: YikouWidget
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_IDENTITY: "Apple Development"
+        CODE_SIGNING_REQUIRED: "YES"
+        DEVELOPMENT_TEAM: ""
+        LD_RUNPATH_SEARCH_PATHS:
+          - "$(inherited)"
+          - "@executable_path/Frameworks"
+          - "@executable_path/../../Frameworks"
 schemes:
   Yikou:
     build:
       targets:
         Yikou: all
+    run:
+      config: Debug
+  YikouMobile:
+    build:
+      targets:
+        YikouMobile: all
     run:
       config: Debug

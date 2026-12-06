@@ -2,3 +2,6 @@ build/
 DerivedData/
 .DS_Store
 xcuserdata/
+bin/
+obj/
+publish/

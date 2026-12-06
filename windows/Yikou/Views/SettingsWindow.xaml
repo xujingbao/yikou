@@ -1,0 +1,78 @@
+<Window x:Class="Yikou.Views.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:views="clr-namespace:Yikou.Views"
+        Title="一口设置"
+        Width="440"
+        Height="640"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen"
+        Icon="pack://application:,,,/Assets/Yikou.ico">
+    <Window.Resources>
+        <Style x:Key="Card" TargetType="Border">
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Padding" Value="14,10" />
+            <Setter Property="Margin" Value="0,10,0,0" />
+            <Setter Property="BorderThickness" Value="1" />
+        </Style>
+        <Style x:Key="Note" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Opacity" Value="0.6" />
+            <Setter Property="Margin" Value="4,6,4,0" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+        <Style x:Key="Label" TargetType="TextBlock">
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="FontSize" Value="13" />
+        </Style>
+    </Window.Resources>
+    <TabControl x:Name="Tabs" Margin="8" SelectionChanged="OnTabChanged">
+        <TabItem x:Name="GeneralTab">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel Margin="8,0,8,12">
+                    <Border x:Name="LookCard" Style="{StaticResource Card}">
+                        <StackPanel>
+                            <DockPanel>
+                                <TextBlock x:Name="LanguageLabel" Style="{StaticResource Label}" />
+                                <ComboBox x:Name="LanguageBox" DockPanel.Dock="Right" HorizontalAlignment="Right" MinWidth="140" SelectionChanged="OnLanguageChanged" />
+                            </DockPanel>
+                            <DockPanel Margin="0,10,0,0">
+                                <TextBlock x:Name="ThemeLabel" Style="{StaticResource Label}" />
+                                <ComboBox x:Name="ThemeBox" DockPanel.Dock="Right" HorizontalAlignment="Right" MinWidth="140" SelectionChanged="OnThemeChanged" />
+                            </DockPanel>
+                            <DockPanel Margin="0,10,0,0">
+                                <TextBlock x:Name="SkinLabel" Style="{StaticResource Label}" />
+                                <StackPanel x:Name="SkinRow" Orientation="Horizontal" HorizontalAlignment="Right" />
+                            </DockPanel>
+                        </StackPanel>
+                    </Border>
+                    <Border x:Name="KeyCard" Style="{StaticResource Card}">
+                        <DockPanel>
+                            <TextBlock x:Name="ShortcutLabel" Style="{StaticResource Label}" />
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                <TextBlock x:Name="ShortcutText" FontFamily="Consolas" FontSize="13" MinWidth="90"
+                                           TextAlignment="Right" VerticalAlignment="Center" Margin="0,0,8,0" />
+                                <Button x:Name="ShortcutButton" Padding="10,3" Click="OnRecord" />
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                    <TextBlock x:Name="ShortcutNote" Style="{StaticResource Note}" />
+                    <Border x:Name="SoundCard" Style="{StaticResource Card}">
+                        <CheckBox x:Name="SoundBox" Checked="OnSoundChanged" Unchecked="OnSoundChanged" />
+                    </Border>
+                    <TextBlock x:Name="SoundNote" Style="{StaticResource Note}" />
+                    <Border x:Name="LoginCard" Style="{StaticResource Card}">
+                        <StackPanel>
+                            <CheckBox x:Name="LoginBox" Checked="OnLoginChanged" Unchecked="OnLoginChanged" />
+                            <TextBlock x:Name="LoginMessage" Style="{StaticResource Note}" Visibility="Collapsed" />
+                        </StackPanel>
+                    </Border>
+                    <TextBlock x:Name="LoginNote" Style="{StaticResource Note}" />
+                </StackPanel>
+            </ScrollViewer>
+        </TabItem>
+        <TabItem x:Name="AboutTab">
+            <views:AboutPage x:Name="About" />
+        </TabItem>
+    </TabControl>
+</Window>

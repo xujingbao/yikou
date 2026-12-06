@@ -54,3 +54,10 @@ description: >-
 - 已推送的 `v0.1.0` 不要改。`v0.1.1` 也不要重打。要发新包就升版本，用新 tag。用户没说发布时，不要推 tag。用户只说发布时，不要为发版单独提交。
 - 工作流里的 Release 用 ad-hoc 签名 `codesign --force --sign -`。没有沙盒。zip 前删掉 `._*`，`dot_clean -m`，再用 `COPYFILE_DISABLE=1 ditto -c -k --norsrc --keepParent`。
 - zsh 里不要用名为 `status` 的变量。
+
+## Windows 版
+
+源码在 `windows/Yikou`，.NET 10 WPF，Fluent `ThemeMode`。托盘用 WinForms `NotifyIcon`，左键弹菜单窗口，右键是开始、设置、退出。全局快捷键是 `RegisterHotKey`，默认 Ctrl+Alt+Y，必须带 Ctrl、Alt 或 Win，Ctrl+, 留给设置。设置存在 `%APPDATA%\Yikou\settings.json`，登录启动写 `HKCU\...\Run`。节奏、粒子公式和文案与 macOS 版一致，改一边要同步另一边。
+
+- `.github/workflows/release-windows.yml`：tag `v*` 触发，`windows-latest` 发布自包含单文件 `Yikou.exe`，打成 `Yikou-<版本>-Windows.zip`。再由 `xcode-27` 传到站点 yikou 目录，同时写 `version-windows.json`。Windows 版检查更新读这份文件。版本取自 tag。
+- 本机只用 `~/.dotnet/dotnet build` 做编译检查，不 publish、不打 zip。

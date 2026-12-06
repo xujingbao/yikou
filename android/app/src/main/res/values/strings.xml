@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">一口</string>
+    <string name="shortcut_start_short">开始一口</string>
+    <string name="shortcut_start_long">跟着呼吸一分钟</string>
+    <string name="widget_description">点一下，跟着呼吸一分钟。</string>
+</resources>

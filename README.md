@@ -21,4 +21,6 @@ xcodebuild -project Yikou.xcodeproj -scheme Yikou -configuration Debug build
 
 工程由 `project.yml` 生成。改过文件列表后，用 [XcodeGen](https://github.com/yonaskolb/XcodeGen) 执行 `xcodegen generate`。
 
+Windows 版在 `windows/Yikou`（.NET 10 WPF，需要 Windows 10 或更高版本），推送 tag 后由 GitHub Actions 构建。
+
 © 2026 UEC Studio

@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>Yikou</AssemblyName>
+    <RootNamespace>Yikou</RootNamespace>
+    <ApplicationIcon>Assets\Yikou.ico</ApplicationIcon>
+    <Version>0.1.4</Version>
+    <Product>一口</Product>
+    <Company>UEC Studio</Company>
+    <Copyright>© 2026 UEC Studio</Copyright>
+    <NoWarn>$(NoWarn);WPF0001</NoWarn>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <SatelliteResourceLanguages>zh-Hans;en</SatelliteResourceLanguages>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\Yikou.ico" />
+  </ItemGroup>
+
+</Project>

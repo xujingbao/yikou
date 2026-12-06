@@ -8,40 +8,133 @@
 
 /* Begin PBXBuildFile section */
 		0639E1D75A347C8C6D6C3329 /* BreathHotKey.swift in Sources */ = {isa = PBXBuildFile; fileRef = 240DD9DD61786790FC733FCF /* BreathHotKey.swift */; };
+		0656B380E990D437BFA415DA /* YikouMobileApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A303438AE4EE9F4088F42E22 /* YikouMobileApp.swift */; };
 		070B245037F971D3F5933389 /* Language.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E5A6775967F40AC39C39E03 /* Language.swift */; };
 		127B57E8C3717360585201F6 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B0553E97F7AFFE7D1E6ADB1E /* Assets.xcassets */; };
 		17A0322EAD4D4030D2434EBB /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0042175B2225284354119866 /* SettingsView.swift */; };
-		1EA155BB6F6E4F846279457A /* RisingLines.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0926DE687950389BC8E840D6 /* RisingLines.swift */; };
+		18D51BAF7ED0A48DEEC73918 /* Skin.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9818D9CBCF3B2C3A2DC27EB9 /* Skin.swift */; };
+		24C1580E0613D6006C41C424 /* StartBreathIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7E292FA539441EAC9007F13 /* StartBreathIntent.swift */; };
+		2D6F2E8AC8624850C94AD351 /* Preferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = A629E203DAD7076B1FF9FD12 /* Preferences.swift */; };
+		31A4FD499D2F3B0FA6A9F3B5 /* YikouWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E65377DEB69C5FCE14B5DA3 /* YikouWidget.swift */; };
+		33830D6D5143D5D2E7AE49B0 /* BreathRhythm.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85F662E6483C423005281283 /* BreathRhythm.swift */; };
+		372FA6A888951081A54C62C1 /* BreathSphere.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0D7D60E28E58EA08B9893C2 /* BreathSphere.swift */; };
+		3E01ED8E068CB4F127932BDC /* RisingLines.swift in Sources */ = {isa = PBXBuildFile; fileRef = 076442D88D3B4269840537BE /* RisingLines.swift */; };
+		43DCE22F5394396474E5F533 /* Meaning.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5628BF36A515E22EDB07D1F /* Meaning.swift */; };
+		4569307CA6AE0A74A3D0176B /* BreathRhythm.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85F662E6483C423005281283 /* BreathRhythm.swift */; };
 		583839BE319FDB45B64CB58C /* BreathModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4135F55572D63CD68AF5F9D /* BreathModel.swift */; };
+		5AEF6C7D539CD929F203D535 /* Preferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = A629E203DAD7076B1FF9FD12 /* Preferences.swift */; };
+		7E358F1699E53D2425AF9882 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 74799C029C2D0EBF5EDF50CC /* Assets.xcassets */; };
 		7F86DB750F6EC38602A1AE7F /* YikouApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8ADB21BC89442BA120643210 /* YikouApp.swift */; };
-		A2F5B116440843E4C3EC2FDB /* Skin.swift in Sources */ = {isa = PBXBuildFile; fileRef = 59B83DBBE8CC861F314CEC9B /* Skin.swift */; };
+		861EDFD58254DCABBB2E691F /* BreathSphere.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0D7D60E28E58EA08B9893C2 /* BreathSphere.swift */; };
+		90158DE533F27169F50DC8F3 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 81BF69775803844F73BE05A1 /* HomeView.swift */; };
+		93246C8778CD962A34412C36 /* Skin.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9818D9CBCF3B2C3A2DC27EB9 /* Skin.swift */; };
+		A24D9FD640DC91D4EE8BBA0E /* MobileSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E04454DA14F955859BFD172D /* MobileSettingsView.swift */; };
 		A747CE8208761F301E16D3CD /* UpdateCheck.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8EB239F8904BDF3E5879185 /* UpdateCheck.swift */; };
 		A9C720E3B50F984B349BF93F /* BreathView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F61C2E6854E0AEC2616F4CCD /* BreathView.swift */; };
+		B81A216ACBA7BF680A771298 /* SessionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFBBA9BA871F7C78CB9C6768 /* SessionView.swift */; };
+		BB9FAF513B99445243C6E257 /* BreathSphere.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0D7D60E28E58EA08B9893C2 /* BreathSphere.swift */; };
+		C901F871806666830CC8103D /* RisingLines.swift in Sources */ = {isa = PBXBuildFile; fileRef = 076442D88D3B4269840537BE /* RisingLines.swift */; };
+		CBDE1EC974B1E4115900B078 /* Skin.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9818D9CBCF3B2C3A2DC27EB9 /* Skin.swift */; };
+		D000826EACAEE0086609EE8F /* BreathRhythm.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85F662E6483C423005281283 /* BreathRhythm.swift */; };
+		D408650F61B7E05DE24CBA09 /* MobileBreathModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 296093890F5418DC9B5916FA /* MobileBreathModel.swift */; };
+		E01BC8A90E9C22E41566FF82 /* YikouWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 3F214E8E84ED7CA6932FAD32 /* YikouWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		E076B4F0F00470F702D9F640 /* BreathPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3A2A7063F64EA950C92F202 /* BreathPanel.swift */; };
 		E3781372C6DC7ADD931806C9 /* MenuView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CD975BA0DCC66753F3FFFB8 /* MenuView.swift */; };
+		E87845BFCA7ED3E9B317833C /* Preferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = A629E203DAD7076B1FF9FD12 /* Preferences.swift */; };
+		EA315E3CC6AFF1484D94CD23 /* Meaning.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5628BF36A515E22EDB07D1F /* Meaning.swift */; };
+		F191C6AAD12188D3241B5C0C /* MobileAboutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 82430C48971BAC85D9BD9FD1 /* MobileAboutView.swift */; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		59D462880B250B6F040163E1 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F18165A1A84F59A089226C29 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 89EE57D7B84883B9E20A1C18;
+			remoteInfo = YikouWidget;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		C09705E6847BE3BA18E2AD7A /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				E01BC8A90E9C22E41566FF82 /* YikouWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		0042175B2225284354119866 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
-		0926DE687950389BC8E840D6 /* RisingLines.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RisingLines.swift; sourceTree = "<group>"; };
+		076442D88D3B4269840537BE /* RisingLines.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RisingLines.swift; sourceTree = "<group>"; };
 		1CD975BA0DCC66753F3FFFB8 /* MenuView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuView.swift; sourceTree = "<group>"; };
 		240DD9DD61786790FC733FCF /* BreathHotKey.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BreathHotKey.swift; sourceTree = "<group>"; };
+		296093890F5418DC9B5916FA /* MobileBreathModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MobileBreathModel.swift; sourceTree = "<group>"; };
+		3F214E8E84ED7CA6932FAD32 /* YikouWidget.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = YikouWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		43145352DA20749754720F88 /* Yikou.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Yikou.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		4E5A6775967F40AC39C39E03 /* Language.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Language.swift; sourceTree = "<group>"; };
-		59B83DBBE8CC861F314CEC9B /* Skin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Skin.swift; sourceTree = "<group>"; };
+		74799C029C2D0EBF5EDF50CC /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		81BF69775803844F73BE05A1 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		82430C48971BAC85D9BD9FD1 /* MobileAboutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MobileAboutView.swift; sourceTree = "<group>"; };
+		85F662E6483C423005281283 /* BreathRhythm.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BreathRhythm.swift; sourceTree = "<group>"; };
 		8ADB21BC89442BA120643210 /* YikouApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YikouApp.swift; sourceTree = "<group>"; };
+		9818D9CBCF3B2C3A2DC27EB9 /* Skin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Skin.swift; sourceTree = "<group>"; };
+		9E65377DEB69C5FCE14B5DA3 /* YikouWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YikouWidget.swift; sourceTree = "<group>"; };
+		A303438AE4EE9F4088F42E22 /* YikouMobileApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YikouMobileApp.swift; sourceTree = "<group>"; };
+		A629E203DAD7076B1FF9FD12 /* Preferences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Preferences.swift; sourceTree = "<group>"; };
 		B0553E97F7AFFE7D1E6ADB1E /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		B4135F55572D63CD68AF5F9D /* BreathModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BreathModel.swift; sourceTree = "<group>"; };
 		D3A2A7063F64EA950C92F202 /* BreathPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BreathPanel.swift; sourceTree = "<group>"; };
+		D5628BF36A515E22EDB07D1F /* Meaning.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Meaning.swift; sourceTree = "<group>"; };
+		E04454DA14F955859BFD172D /* MobileSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MobileSettingsView.swift; sourceTree = "<group>"; };
+		E7E292FA539441EAC9007F13 /* StartBreathIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StartBreathIntent.swift; sourceTree = "<group>"; };
+		F0D7D60E28E58EA08B9893C2 /* BreathSphere.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BreathSphere.swift; sourceTree = "<group>"; };
 		F61C2E6854E0AEC2616F4CCD /* BreathView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BreathView.swift; sourceTree = "<group>"; };
 		F8EB239F8904BDF3E5879185 /* UpdateCheck.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateCheck.swift; sourceTree = "<group>"; };
+		FB636E4DA6710DB36C1DFEB9 /* YikouMobile.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = YikouMobile.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		FFBBA9BA871F7C78CB9C6768 /* SessionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
+		328183F75F8DC968EDA8A357 /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				74799C029C2D0EBF5EDF50CC /* Assets.xcassets */,
+				81BF69775803844F73BE05A1 /* HomeView.swift */,
+				82430C48971BAC85D9BD9FD1 /* MobileAboutView.swift */,
+				296093890F5418DC9B5916FA /* MobileBreathModel.swift */,
+				E04454DA14F955859BFD172D /* MobileSettingsView.swift */,
+				FFBBA9BA871F7C78CB9C6768 /* SessionView.swift */,
+				E7E292FA539441EAC9007F13 /* StartBreathIntent.swift */,
+				A303438AE4EE9F4088F42E22 /* YikouMobileApp.swift */,
+			);
+			path = iOS;
+			sourceTree = "<group>";
+		};
+		409C913457FB6938A7073F64 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				85F662E6483C423005281283 /* BreathRhythm.swift */,
+				F0D7D60E28E58EA08B9893C2 /* BreathSphere.swift */,
+				D5628BF36A515E22EDB07D1F /* Meaning.swift */,
+				A629E203DAD7076B1FF9FD12 /* Preferences.swift */,
+				076442D88D3B4269840537BE /* RisingLines.swift */,
+				9818D9CBCF3B2C3A2DC27EB9 /* Skin.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
 		6AD0D2508C7AE16CC3B1DE84 /* Products */ = {
 			isa = PBXGroup;
 			children = (
 				43145352DA20749754720F88 /* Yikou.app */,
+				FB636E4DA6710DB36C1DFEB9 /* YikouMobile.app */,
+				3F214E8E84ED7CA6932FAD32 /* YikouWidget.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -49,6 +142,9 @@
 		70F489F31B584D4C66F73514 = {
 			isa = PBXGroup;
 			children = (
+				328183F75F8DC968EDA8A357 /* iOS */,
+				ABC76A5CD55CE76540292539 /* iOSWidget */,
+				409C913457FB6938A7073F64 /* Shared */,
 				815988E7621F22B03D4CDFD7 /* Yikou */,
 				6AD0D2508C7AE16CC3B1DE84 /* Products */,
 			);
@@ -64,18 +160,44 @@
 				F61C2E6854E0AEC2616F4CCD /* BreathView.swift */,
 				4E5A6775967F40AC39C39E03 /* Language.swift */,
 				1CD975BA0DCC66753F3FFFB8 /* MenuView.swift */,
-				0926DE687950389BC8E840D6 /* RisingLines.swift */,
 				0042175B2225284354119866 /* SettingsView.swift */,
-				59B83DBBE8CC861F314CEC9B /* Skin.swift */,
 				F8EB239F8904BDF3E5879185 /* UpdateCheck.swift */,
 				8ADB21BC89442BA120643210 /* YikouApp.swift */,
 			);
 			path = Yikou;
 			sourceTree = "<group>";
 		};
+		ABC76A5CD55CE76540292539 /* iOSWidget */ = {
+			isa = PBXGroup;
+			children = (
+				9E65377DEB69C5FCE14B5DA3 /* YikouWidget.swift */,
+			);
+			path = iOSWidget;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		728FE05ABC3B0570FAB874B5 /* YikouMobile */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F968E9BC3C4EAFDC9CB1CD90 /* Build configuration list for PBXNativeTarget "YikouMobile" */;
+			buildPhases = (
+				42DBBC9C82484CEFA414A484 /* Sources */,
+				E0D94FBBC9EAEDE43D6A4CA5 /* Resources */,
+				C09705E6847BE3BA18E2AD7A /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				F81F4E65785E41C1B4834756 /* PBXTargetDependency */,
+			);
+			name = YikouMobile;
+			packageProductDependencies = (
+			);
+			productName = YikouMobile;
+			productReference = FB636E4DA6710DB36C1DFEB9 /* YikouMobile.app */;
+			productType = "com.apple.product-type.application";
+		};
 		7B3226F3F9878F724947D9E3 /* Yikou */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 4187E91B24E9CF5D582BDCF8 /* Build configuration list for PBXNativeTarget "Yikou" */;
@@ -94,6 +216,23 @@
 			productReference = 43145352DA20749754720F88 /* Yikou.app */;
 			productType = "com.apple.product-type.application";
 		};
+		89EE57D7B84883B9E20A1C18 /* YikouWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5032265D7409B2D9AC3608F7 /* Build configuration list for PBXNativeTarget "YikouWidget" */;
+			buildPhases = (
+				B1D175AEFBCFFE22703C3F60 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = YikouWidget;
+			packageProductDependencies = (
+			);
+			productName = YikouWidget;
+			productReference = 3F214E8E84ED7CA6932FAD32 /* YikouWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -103,8 +242,16 @@
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1600;
 				TargetAttributes = {
+					728FE05ABC3B0570FAB874B5 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
 					7B3226F3F9878F724947D9E3 = {
 						ProvisioningStyle = Manual;
+					};
+					89EE57D7B84883B9E20A1C18 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
 					};
 				};
 			};
@@ -123,6 +270,8 @@
 			projectRoot = "";
 			targets = (
 				7B3226F3F9878F724947D9E3 /* Yikou */,
+				728FE05ABC3B0570FAB874B5 /* YikouMobile */,
+				89EE57D7B84883B9E20A1C18 /* YikouWidget */,
 			);
 		};
 /* End PBXProject section */
@@ -136,9 +285,49 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		E0D94FBBC9EAEDE43D6A4CA5 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7E358F1699E53D2425AF9882 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		42DBBC9C82484CEFA414A484 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				33830D6D5143D5D2E7AE49B0 /* BreathRhythm.swift in Sources */,
+				BB9FAF513B99445243C6E257 /* BreathSphere.swift in Sources */,
+				90158DE533F27169F50DC8F3 /* HomeView.swift in Sources */,
+				EA315E3CC6AFF1484D94CD23 /* Meaning.swift in Sources */,
+				F191C6AAD12188D3241B5C0C /* MobileAboutView.swift in Sources */,
+				D408650F61B7E05DE24CBA09 /* MobileBreathModel.swift in Sources */,
+				A24D9FD640DC91D4EE8BBA0E /* MobileSettingsView.swift in Sources */,
+				5AEF6C7D539CD929F203D535 /* Preferences.swift in Sources */,
+				3E01ED8E068CB4F127932BDC /* RisingLines.swift in Sources */,
+				B81A216ACBA7BF680A771298 /* SessionView.swift in Sources */,
+				93246C8778CD962A34412C36 /* Skin.swift in Sources */,
+				24C1580E0613D6006C41C424 /* StartBreathIntent.swift in Sources */,
+				0656B380E990D437BFA415DA /* YikouMobileApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B1D175AEFBCFFE22703C3F60 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4569307CA6AE0A74A3D0176B /* BreathRhythm.swift in Sources */,
+				861EDFD58254DCABBB2E691F /* BreathSphere.swift in Sources */,
+				E87845BFCA7ED3E9B317833C /* Preferences.swift in Sources */,
+				18D51BAF7ED0A48DEEC73918 /* Skin.swift in Sources */,
+				31A4FD499D2F3B0FA6A9F3B5 /* YikouWidget.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		F6F4E46DA04049430B6CBA0C /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -146,12 +335,16 @@
 				0639E1D75A347C8C6D6C3329 /* BreathHotKey.swift in Sources */,
 				583839BE319FDB45B64CB58C /* BreathModel.swift in Sources */,
 				E076B4F0F00470F702D9F640 /* BreathPanel.swift in Sources */,
+				D000826EACAEE0086609EE8F /* BreathRhythm.swift in Sources */,
+				372FA6A888951081A54C62C1 /* BreathSphere.swift in Sources */,
 				A9C720E3B50F984B349BF93F /* BreathView.swift in Sources */,
 				070B245037F971D3F5933389 /* Language.swift in Sources */,
+				43DCE22F5394396474E5F533 /* Meaning.swift in Sources */,
 				E3781372C6DC7ADD931806C9 /* MenuView.swift in Sources */,
-				1EA155BB6F6E4F846279457A /* RisingLines.swift in Sources */,
+				2D6F2E8AC8624850C94AD351 /* Preferences.swift in Sources */,
+				C901F871806666830CC8103D /* RisingLines.swift in Sources */,
 				17A0322EAD4D4030D2434EBB /* SettingsView.swift in Sources */,
-				A2F5B116440843E4C3EC2FDB /* Skin.swift in Sources */,
+				CBDE1EC974B1E4115900B078 /* Skin.swift in Sources */,
 				A747CE8208761F301E16D3CD /* UpdateCheck.swift in Sources */,
 				7F86DB750F6EC38602A1AE7F /* YikouApp.swift in Sources */,
 			);
@@ -159,7 +352,37 @@
 		};
 /* End PBXSourcesBuildPhase section */
 
+/* Begin PBXTargetDependency section */
+		F81F4E65785E41C1B4834756 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 89EE57D7B84883B9E20A1C18 /* YikouWidget */;
+			targetProxy = 59D462880B250B6F040163E1 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
 /* Begin XCBuildConfiguration section */
+		3E10CC3800E7771D387A09D7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGNING_REQUIRED = YES;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				INFOPLIST_FILE = iOSWidget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.xujingbao.yikou.widget;
+				PRODUCT_NAME = YikouWidget;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 		42FA3ADBA740A3F06D702243 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -216,16 +439,38 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = macosx;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_STRICT_CONCURRENCY = minimal;
 				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		74888C8762893A2C727C98C4 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGNING_REQUIRED = YES;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				INFOPLIST_FILE = iOSWidget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.xujingbao.yikou.widget;
+				PRODUCT_NAME = YikouWidget;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
 		};
@@ -279,11 +524,11 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = macosx;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
 				SWIFT_STRICT_CONCURRENCY = minimal;
@@ -311,6 +556,28 @@
 			};
 			name = Debug;
 		};
+		D6D4101DF84C87F900F3DDA9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGNING_REQUIRED = YES;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				INFOPLIST_FILE = iOS/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.xujingbao.yikou;
+				PRODUCT_NAME = Yikou;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 		E02FEB2D5D8D7F0D374A1E9D /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -331,6 +598,28 @@
 			};
 			name = Release;
 		};
+		F3FD304FC92754010B012231 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGNING_REQUIRED = YES;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				INFOPLIST_FILE = iOS/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.xujingbao.yikou;
+				PRODUCT_NAME = Yikou;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -339,6 +628,24 @@
 			buildConfigurations = (
 				A717EA7F5671D7DE2847A367 /* Debug */,
 				E02FEB2D5D8D7F0D374A1E9D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		5032265D7409B2D9AC3608F7 /* Build configuration list for PBXNativeTarget "YikouWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				74888C8762893A2C727C98C4 /* Debug */,
+				3E10CC3800E7771D387A09D7 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		F968E9BC3C4EAFDC9CB1CD90 /* Build configuration list for PBXNativeTarget "YikouMobile" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F3FD304FC92754010B012231 /* Debug */,
+				D6D4101DF84C87F900F3DDA9 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;

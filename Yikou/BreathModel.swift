@@ -6,16 +6,11 @@ import SwiftUI
 final class BreathModel: ObservableObject {
     static let shared = BreathModel()
 
-    enum Step: Equatable {
-        case idle
-        case inhale
-        case exhale
-        case done
-    }
+    typealias Step = BreathStep
 
-    static let inhaleSeconds: Double = 4
-    static let exhaleSeconds: Double = 6
-    static let cycles = 6
+    static let inhaleSeconds = BreathRhythm.inhaleSeconds
+    static let exhaleSeconds = BreathRhythm.exhaleSeconds
+    static let cycles = BreathRhythm.cycles
     private static let soundKey = "yikou.soundOn"
     private static let hotKeyCodeKey = "yikou.hotKeyCode"
     private static let hotKeyModsKey = "yikou.hotKeyModifiers"
@@ -183,7 +178,7 @@ final class BreathModel: ObservableObject {
         }
         guard !Task.isCancelled else { return }
         step = .done
-        guard await sleep(1.2) else { return }
+        guard await sleep(BreathRhythm.doneSeconds) else { return }
         guard !Task.isCancelled else { return }
         step = .idle
         BreathPanelController.shared.hide()

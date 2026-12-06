@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutId="start"
+        android:shortcutLongLabel="@string/shortcut_start_long"
+        android:shortcutShortLabel="@string/shortcut_start_short">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="yikou://start"
+            android:targetClass="com.xujingbao.yikou.MainActivity"
+            android:targetPackage="com.xujingbao.yikou" />
+    </shortcut>
+</shortcuts>

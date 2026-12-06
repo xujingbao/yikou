@@ -1,0 +1,75 @@
+name: Release Windows
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    name: Windows
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Publish
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $version = "$env:GITHUB_REF_NAME".TrimStart("v")
+          dotnet publish windows/Yikou/Yikou.csproj `
+            -c Release `
+            -r win-x64 `
+            --self-contained true `
+            -p:PublishSingleFile=true `
+            -p:IncludeNativeLibrariesForSelfExtract=true `
+            -p:EnableCompressionInSingleFile=true `
+            -p:DebugType=none `
+            -p:Version=$version `
+            -o publish/Yikou
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if (-not (Test-Path publish/Yikou/Yikou.exe)) {
+            Write-Output "::error::没有找到 Yikou.exe"
+            Get-ChildItem publish -Recurse | ForEach-Object { Write-Output "::error::$($_.FullName)" }
+            exit 1
+          }
+          Compress-Archive -Path publish/Yikou -DestinationPath "Yikou-$version-Windows.zip"
+
+      - name: Upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: yikou-windows
+          path: Yikou-*-Windows.zip
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    name: Publish
+    needs: package
+    runs-on: xcode-27
+    steps:
+      - name: Download
+        uses: actions/download-artifact@v4
+        with:
+          name: yikou-windows
+
+      - name: Upload to site
+        run: |
+          set -euo pipefail
+          version="${GITHUB_REF_NAME#v}"
+          zip="Yikou-${version}-Windows.zip"
+          remote="/opt/1panel/www/sites/uecstudio/index/yikou/${zip}"
+          feed="/opt/1panel/www/sites/uecstudio/index/yikou/version-windows.json"
+          printf '{\n  "version": "%s",\n  "url": "https://uecstudio.com/yikou/%s"\n}\n' "$version" "$zip" > version-windows.json
+          scp -o BatchMode=yes "$zip" "601127-work:/tmp/uec-yikou-${version}-windows-zip"
+          scp -o BatchMode=yes version-windows.json "601127-work:/tmp/uec-yikou-${version}-windows-json"
+          ssh -o BatchMode=yes 601127-work "sudo -n cp /tmp/uec-yikou-${version}-windows-zip ${remote} && sudo -n chmod 644 ${remote} && sudo -n cp /tmp/uec-yikou-${version}-windows-json ${feed} && sudo -n chmod 644 ${feed}"

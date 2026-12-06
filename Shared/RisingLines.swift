@@ -1,5 +1,11 @@
-import AppKit
 import SwiftUI
+#if canImport(AppKit)
+import AppKit
+private typealias PlatformFont = NSFont
+#else
+import UIKit
+private typealias PlatformFont = UIFont
+#endif
 
 /// 关于页的意义。一句一行，太长就在逗号处断开，再匀速慢慢上移。
 struct RisingLines: View {
@@ -47,6 +53,7 @@ struct RisingLines: View {
         .frame(height: Self.viewport)
         .contentShape(Rectangle())
         .gesture(dragGesture)
+        #if canImport(AppKit)
         .onContinuousHover { phase in
             if case .active = phase, pausedAt == nil {
                 NSCursor.openHand.set()
@@ -54,6 +61,7 @@ struct RisingLines: View {
                 NSCursor.arrow.set()
             }
         }
+        #endif
         .onPreferenceChange(BlockHeightKey.self) { blockHeight = $0 }
         .onAppear { started = Date() }
         .font(.system(size: Self.fontSize))
@@ -90,11 +98,15 @@ struct RisingLines: View {
             .onChanged { value in
                 if pausedAt == nil { pausedAt = Date() }
                 drag = value.translation.height
+                #if canImport(AppKit)
                 NSCursor.closedHand.set()
+                #endif
             }
             .onEnded { _ in
                 finishDrag()
+                #if canImport(AppKit)
                 NSCursor.openHand.set()
+                #endif
             }
     }
 
@@ -197,7 +209,7 @@ struct RisingLines: View {
     }
 
     private static func fits(_ text: String, limit: CGFloat) -> Bool {
-        let font = NSFont.systemFont(ofSize: fontSize)
+        let font = PlatformFont.systemFont(ofSize: fontSize)
         let size = (text as NSString).size(withAttributes: [.font: font])
         return size.width <= limit
     }

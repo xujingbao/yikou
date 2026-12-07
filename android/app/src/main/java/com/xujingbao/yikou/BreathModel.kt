@@ -11,12 +11,14 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableDoubleStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.glance.appwidget.updateAll
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.xujingbao.yikou.breath.BreathRhythm
 import com.xujingbao.yikou.breath.BreathSkin
 import com.xujingbao.yikou.breath.BreathStep
 import com.xujingbao.yikou.breath.nowSeconds
+import com.xujingbao.yikou.widget.YikouWidget
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -53,9 +55,13 @@ class BreathModel(app: Application) : AndroidViewModel(app) {
 
     fun s(zh: String, en: String): String = if (chinese) zh else en
 
-    fun updateLanguage(value: LanguageChoice) { language = value; prefs.language = value }
+    fun updateLanguage(value: LanguageChoice) { language = value; prefs.language = value; refreshWidget() }
     fun updateTheme(value: ThemeChoice) { theme = value; prefs.theme = value }
-    fun updateSkin(value: BreathSkin) { skin = value; prefs.skin = value }
+    fun updateSkin(value: BreathSkin) { skin = value; prefs.skin = value; refreshWidget() }
+
+    private fun refreshWidget() {
+        viewModelScope.launch { YikouWidget().updateAll(getApplication()) }
+    }
     fun updateSound(value: Boolean) { soundOn = value; prefs.soundOn = value }
     fun updateHaptics(value: Boolean) { hapticsOn = value; prefs.hapticsOn = value }
 

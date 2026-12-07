@@ -59,5 +59,6 @@ description: >-
 
 源码在 `windows/Yikou`，.NET 10 WPF，Fluent `ThemeMode`。托盘用 WinForms `NotifyIcon`，左键弹菜单窗口，右键是开始、设置、退出。全局快捷键是 `RegisterHotKey`，默认 Ctrl+Alt+Y，必须带 Ctrl、Alt 或 Win，Ctrl+, 留给设置。设置存在 `%APPDATA%\Yikou\settings.json`，登录启动写 `HKCU\...\Run`。节奏、粒子公式和文案与 macOS 版一致，改一边要同步另一边。
 
-- `.github/workflows/release-windows.yml`：tag `v*` 触发，`windows-latest` 发布自包含单文件 `Yikou.exe`，打成 `Yikou-<版本>-Windows.zip`。再由 `xcode-27` 传到站点 yikou 目录，同时写 `version-windows.json`。Windows 版检查更新读这份文件。版本取自 tag。
+- `.github/workflows/release-windows.yml`：tag `v*` 触发，在 `xcode-27` 上交叉发布 win-x64 自包含单文件 `Yikou.exe`，打成 `Yikou-<版本>-Windows.zip`，传到站点 yikou 目录，同时写 `version-windows.json`。Windows 版检查更新读这份文件。版本取自 tag。不要用 `windows-latest`：仓库是私有的，托管 runner 跑不起来。
+- 仓库私有，未登录查不到 Actions。工作流最后把结果和日志尾部传到 `601127-work:/tmp/yikou-ci-windows-<版本>.txt`，看这份文件判断成败。
 - 本机只用 `~/.dotnet/dotnet build` 做编译检查，不 publish、不打 zip。

@@ -1,0 +1,19 @@
+{
+  "shortcuts": [
+    {
+      "shortcutId": "start",
+      "label": "$string:shortcut_start",
+      "icon": "$media:icon",
+      "wants": [
+        {
+          "bundleName": "com.xujingbao.yikou",
+          "moduleName": "entry",
+          "abilityName": "EntryAbility",
+          "parameters": {
+            "yikouStart": "1"
+          }
+        }
+      ]
+    }
+  ]
+}

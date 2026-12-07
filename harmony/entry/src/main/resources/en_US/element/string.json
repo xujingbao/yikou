@@ -1,0 +1,32 @@
+{
+  "string": [
+    {
+      "name": "app_name",
+      "value": "Yikou"
+    },
+    {
+      "name": "module_desc",
+      "value": "Breathe for one minute."
+    },
+    {
+      "name": "ability_desc",
+      "value": "Breathe for one minute."
+    },
+    {
+      "name": "widget_desc",
+      "value": "Tap to breathe for one minute."
+    },
+    {
+      "name": "shortcut_start",
+      "value": "Start Yikou"
+    },
+    {
+      "name": "vibrate_reason",
+      "value": "A light tap marks each turn between inhale and exhale."
+    },
+    {
+      "name": "widget_tap",
+      "value": "Tap to start"
+    }
+  ]
+}

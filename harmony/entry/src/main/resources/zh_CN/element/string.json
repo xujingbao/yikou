@@ -1,0 +1,32 @@
+{
+  "string": [
+    {
+      "name": "app_name",
+      "value": "一口"
+    },
+    {
+      "name": "module_desc",
+      "value": "跟着呼吸一分钟。"
+    },
+    {
+      "name": "ability_desc",
+      "value": "跟着呼吸一分钟。"
+    },
+    {
+      "name": "widget_desc",
+      "value": "点一下，跟着呼吸一分钟。"
+    },
+    {
+      "name": "shortcut_start",
+      "value": "开始一口"
+    },
+    {
+      "name": "vibrate_reason",
+      "value": "吸气和呼气交换时轻振一下。"
+    },
+    {
+      "name": "widget_tap",
+      "value": "点一下开始"
+    }
+  ]
+}
